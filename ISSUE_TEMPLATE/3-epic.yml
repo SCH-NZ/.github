@@ -1,0 +1,52 @@
+name: Epic
+description: A large piece of work, split into Features. It isn't built directly; its Features are.
+type: Epic
+projects: ["SCH-NZ/8"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Title:** the area or initiative, as a noun phrase, with no prefix. For example: Notifications.
+        Plan and size it with the `epic-planning` skill in sch-workspace. Its Size is the sum of its Features' Size.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: 'One or two sentences on what this Epic delivers. Say who raised it and when.'
+    validations:
+      required: true
+  - type: textarea
+    id: goal-why
+    attributes:
+      label: Goal & why
+      description: 'The outcome when every Feature has shipped, and why it matters.'
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: 'Write `In:` and `Out:` lines, one thing each.'
+    validations:
+      required: true
+  - type: textarea
+    id: features
+    attributes:
+      label: Features
+      description: 'The planned Features in build order, one per line. Each becomes a sub-issue: `- Title (#n)`. Note which come first, and why.'
+    validations:
+      required: false
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: 'Other Epics, other repos, or anything outside SCH (a vendor, IT, Entra). Write None if nothing.'
+    validations:
+      required: true
+  - type: textarea
+    id: open-questions
+    attributes:
+      label: Open questions
+      description: 'Questions only the owner can answer. Write None if there are none.'
+    validations:
+      required: true

@@ -1,0 +1,87 @@
+name: Bug
+description: Something that's wrong, written so it can be fixed without asking questions. The sections are the software factory's work order.
+type: Bug
+projects: ["SCH-NZ/8"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Title:** what's wrong, as observed, prefixed with the feature when there is one. For example: Flower counting: photo counts dropped when the queue overflows.
+        A fix ships as one `[nonprod]` PR, then one `[main]` PR. Link, don't paste: no secrets, hostnames, account ids or grower data.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: 'One or two sentences on what is wrong and who it affects. Start with `Epic: <name> (#n)` if it belongs to one, and who raised it and when.'
+    validations:
+      required: true
+  - type: textarea
+    id: goal-why
+    attributes:
+      label: Goal & why
+      description: 'What should happen instead, and why it matters (how many users, how much data, since when).'
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: 'Write `In:` and `Out:` lines, one thing each. Anything that must not change goes under Out.'
+    validations:
+      required: true
+  - type: textarea
+    id: decisions
+    attributes:
+      label: Decisions made
+      description: 'Choices already settled, so the builder does not reopen them. Include any ordering that matters (a migration first), and the split reason if this was split from another Feature (provider-first, migrations, size or mixed risk).'
+    validations:
+      required: false
+  - type: textarea
+    id: pointers
+    attributes:
+      label: Pointers
+      description: 'Each file or directory in backticks, for example `apps/backend/src/...`, starting with where the bug is. Mark files to create as `new: path`.'
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: 'At most 5, one per line, as `- [ ] AC-1 [test] ...` or `- [ ] AC-2 [manual] ...`. Say what must be true, not how to build it. A step for the owner, such as a secret to set or delete, is a `[manual]` AC.'
+    validations:
+      required: true
+  - type: textarea
+    id: verify
+    attributes:
+      label: Verify
+      description: 'The command that proves it, in backticks (needed when any AC is `[test]`), and how to test it on nonprod.'
+    validations:
+      required: true
+  - type: textarea
+    id: edge-cases
+    attributes:
+      label: Edge cases
+      description: 'Inputs and states that must keep working.'
+    validations:
+      required: false
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: '`Blocked by #n` or `Blocks #n`, with the repo for another repo''s issue (`SCH-NZ/sch-infra#n`). Infra comes before the app that uses it. Write None if nothing.'
+    validations:
+      required: true
+  - type: textarea
+    id: open-questions
+    attributes:
+      label: Open questions
+      description: 'Questions only the owner can answer. Must be None before building starts.'
+    validations:
+      required: true
+  - type: textarea
+    id: size
+    attributes:
+      label: Size
+      description: '1 × risk (Low 1, Medium 2, High 3), from `tools/sizing` in sch-workspace, for example `2 (risk medium: changes shared DTOs)`. Write Unscored until it is scored.'
+    validations:
+      required: true
