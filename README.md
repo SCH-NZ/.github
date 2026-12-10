@@ -2,10 +2,10 @@
 
 The default community files for every SCH-NZ repo. GitHub uses these in any repo that has no files of its own of the same kind.
 
-## Issue forms (`.github/ISSUE_TEMPLATE/`)
-Epics and Features are written for people; Tasks and Bugs are the software factory's work order, written for the room that builds them. Each form sets the issue type and adds the issue to the SCH project board.
+## Issue templates (`.github/ISSUE_TEMPLATE/`)
+Epics and Features are written for people; Tasks and Bugs are the software factory's work order, written for the room that builds them. Each template drops its sections into the editor as markdown, with the guidance in comments that do not show on the issue. Each sets the issue type and adds the issue to the SCH project board.
 
-| Form | Type | Use it for |
+| Template | Type | Use it for |
 | --- | --- | --- |
 | Feature | Feature | Something a person could point at when it is live. Carries the work order itself only when it is one PR with no Tasks |
 | Task | Task | One PR's worth of a Feature, in one repo: one branch, one `[nonprod]` then `[main]` PR |
