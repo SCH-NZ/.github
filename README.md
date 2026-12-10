@@ -2,7 +2,7 @@
 
 The default community files for every SCH-NZ repo. GitHub uses these in any repo that has no files of its own of the same kind.
 
-## Issue forms (`ISSUE_TEMPLATE/`)
+## Issue forms (`.github/ISSUE_TEMPLATE/`)
 Epics and Features are written for people; Tasks and Bugs are the software factory's work order, written for the room that builds them. Each form sets the issue type and adds the issue to the SCH project board.
 
 | Form | Type | Use it for |
